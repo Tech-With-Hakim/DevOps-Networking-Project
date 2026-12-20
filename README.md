@@ -4,6 +4,7 @@
 
 This is an end-to-end **DevOps networking project** where I deployed a live website hosted on **AWS EC2**, with **Nginx** as the web server. I purchased a custom domain managed by **Cloudflare DNS** and configured a **DNS record** that points to the EC2 instance. When an **HTTP/HTTPS request** is sent, Nginx, listening on the web ports, responds with the rendered website.
 
+
 ![alt text](<Screenshot 2026-12-19 145053-2.png..png>)
 
 ## <ins>Technical Documentation</ins>
