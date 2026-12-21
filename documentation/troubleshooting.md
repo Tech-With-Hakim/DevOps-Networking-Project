@@ -13,7 +13,7 @@ When going through the Networking Project I ran into a plethora of errors and is
 
 When configuring my domain record, when asked for a host name, which is the name being queried, I added a random name. When I searched for my website I was met with errors and DNS resolution was unsuccessful.
 
-![alt text](<Screenshot 2026-12-19 135938.png>)
+![alt text](DNS-ERROR.png.png)
 
 ---
 
@@ -21,11 +21,11 @@ When configuring my domain record, when asked for a host name, which is the name
 
 The reason this occurred is because I didn't use the root domain, which was the custom domain I registered. The root domain can be represented by an `@`. With the alternative name, the reason this didn't work was because when DNS tried to resolve it, it couldn't find the name as it didn't exist. This is an A record, which maps a name to the EC2 public IPv4 address. As the name didn't exist, it couldn't map it.
 
-![alt text](<Screenshot 2026-12-19 140058-1.png>)
+![alt text](<Screenshot 2026-12-19 140058.png>)
 
 To test this, I ran `dig` on the customised domain name, and when I got a response I knew DNS resolution was successful.
 
-![alt text](<Screenshot 2026-12-20 132735-1.png>)
+![alt text](<Screenshot 2026-12-20 132735.png>)
 
 However, you could use a CNAME record instead of an A record, which allows multiple domain names to map to a single IP address using aliases. The multiple names do not all map to the IP address directly, but rather to the main customised domain. You could do this if you wanted multiple names to resolve successfully.
 
@@ -45,7 +45,7 @@ After reading why I received permission denied, I realised the issue was bad per
 
 To save the permission bits, I copied the `.pem` file from the Windows files to the Linux side. Because it was saved on the Linux side in a hidden `.ssh` folder, it was able to save the permission bits, which were configured so that only I could access and read the `.pem` file. Only then was I able to successfully SSH into the instance.
 
-![alt text](<Screenshot 2026-12-19 142110-1.png>)
+![alt text](<Screenshot 2026-12-19 142110.png>)
 
 As you can see on the screenshot, the copied `.pem` file's permission bits are 400, while the original file's were 755, which means everyone can read and execute it, which is what we don't want. Once I had access to the instance, I was in full control and was able to install and start the web server, Nginx.
 
@@ -57,16 +57,15 @@ I wanted to test locally whether my website would allow DNS resolution on my mac
 
 The reason I used `dig` over other testing tools such as `nslookup` was because `dig` allowed me to view everything, such as the full record information as well as how long it took to resolve. `dig` tends to be the go-to for most people, being one of the stronger troubleshooting tools.
 
-![alt text](<Screenshot 2026-12-20 132803-1.png>)
+![alt text](<Screenshot 2026-12-20 132803.png>)
+![alt text](<Screenshot 2026-12-20 132735-1.png>)
 
-![alt text](<Screenshot 2026-12-20 132735-2.png>)
----
 
 ## Troubleshooting 2: Testing Connectivity with `curl`
 
 Again, I wanted to test the connectivity of the website, this time using `curl`. This sends an HTTP request to the web server, in this case Nginx, which sends back an HTML file that our browser renders for us. `curl` then gives a status code letting us know if the website is reachable and able to establish communication with the website's web server.
 
-![alt text](<Screenshot 2026-12-20 132932-1.png>)
+![alt text](<Screenshot 2026-12-20 132932.png>)
 
 After running `curl -I`, it returned a status code of 200, letting me know the website is reachable and the web server can establish communication via HTTP requests. This is useful as we can get the status code only, rather than the web server sending us the full HTML file to render.
 
